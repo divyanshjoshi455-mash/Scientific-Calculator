@@ -1,0 +1,442 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --bg: #0c101d;
+  --panel: #171d30;
+  --text: #edf2ff;
+  --muted: #9ba9c6;
+  --accent: #87e8d0;
+  --line: #303a53;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      ellipse at 15% 10%,
+      #22334d 0,
+      transparent 43%
+    ),
+    radial-gradient(
+      ellipse at 90% 85%,
+      #1c3040 0,
+      transparent 40%
+    ),
+    var(--bg);
+
+  color: var(--text);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+  outline: 3px solid #b4f9e9;
+  outline-offset: 3px;
+}
+
+button:active {
+  transform: translateY(1px) scale(.98);
+}
+
+/* Main Calculator */
+
+.app {
+  width: min(100% - 32px, 530px);
+  margin: 0 auto;
+  padding: 28px 0 18px;
+}
+
+.calculator {
+  background: linear-gradient(
+    150deg,
+    #20283e,
+    var(--panel) 65%
+  );
+
+  border: 1px solid #37415b;
+  border-radius: 26px;
+  padding: 22px;
+
+  box-shadow:
+    0 22px 65px #05081180,
+    inset 0 1px 0 #ffffff0c;
+}
+
+/* Header */
+
+.header,
+.brand,
+.display-top,
+.section-label,
+.history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand {
+  justify-content: flex-start;
+  gap: 11px;
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+
+  width: 43px;
+  height: 43px;
+  border-radius: 14px;
+
+  color: #103c38;
+  background: linear-gradient(
+    135deg,
+    #b6ffe8,
+    #63d6c6
+  );
+
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: bold;
+  font-style: italic;
+}
+
+.eyebrow,
+.display-label,
+.section-label,
+.footer {
+  letter-spacing: .12em;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.eyebrow {
+  margin: 0 0 3px;
+  color: var(--accent);
+}
+
+h1 {
+  font-size: clamp(18px, 4.5vw, 23px);
+  line-height: 1.15;
+  margin: 0;
+  letter-spacing: -.045em;
+}
+
+/* Header Buttons */
+
+.history-toggle,
+.angle-toggle,
+.history-heading button {
+  border: 1px solid var(--line);
+  background: #222c43;
+  border-radius: 10px;
+  padding: 8px 11px;
+
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+/* Calculator Display */
+
+.display {
+  margin-top: 20px;
+  padding: 14px 16px 16px;
+  min-height: 132px;
+
+  background: #0c1423;
+  border: 1px solid #2d3b50;
+  border-radius: 17px;
+
+  box-shadow: inset 0 2px 9px #0003;
+}
+
+.mode-badge {
+  color: var(--accent);
+  background: #193b3c;
+
+  border-radius: 6px;
+  padding: 4px 7px;
+
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .08em;
+}
+
+.display-label {
+  color: #8495b2;
+}
+
+.expression,
+.result {
+  text-align: right;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: thin;
+  font-variant-numeric: tabular-nums;
+}
+
+.expression {
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 15px;
+  min-height: 22px;
+}
+
+.result {
+  margin-top: 2px;
+
+  font-size: clamp(28px, 7vw, 40px);
+  font-weight: 650;
+  letter-spacing: -.045em;
+  line-height: 1.2;
+  min-height: 48px;
+}
+
+.result.error {
+  color: #ffb2a7;
+  font-size: 17px;
+  letter-spacing: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Section Labels */
+
+.section-label {
+  margin: 17px 1px 9px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.angle-toggle {
+  padding: 5px 10px;
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: .08em;
+}
+
+.hint {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 11px;
+  font-weight: 500;
+  color: #8492ad;
+}
+
+/* Button Grids */
+
+.science-grid,
+.key-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.science-grid button,
+.key-grid button {
+  border: 1px solid #35415a;
+  border-radius: 12px;
+  background: #28334b;
+
+  box-shadow: 0 2px 0 #101729;
+  font-weight: 620;
+
+  transition:
+    background .15s,
+    border-color .15s,
+    transform .1s;
+
+  min-width: 0;
+}
+
+/* Scientific Function Buttons */
+
+.science-grid button {
+  height: 39px;
+  font-size: 14px;
+  color: #c2ceef;
+  background: #222d45;
+}
+
+.science-grid sup {
+  font-size: .7em;
+}
+
+/* Number Buttons */
+
+.key-grid button {
+  height: 47px;
+  font-size: 19px;
+}
+
+/* Utility Buttons */
+
+.key-grid .utility {
+  color: #b9c8e3;
+  background: #222c41;
+  font-size: 16px;
+}
+
+/* Operator Buttons */
+
+.key-grid .operator {
+  color: var(--accent);
+  background: #20363e;
+  border-color: #315258;
+  font-size: 23px;
+}
+
+/* Zero Button */
+
+.key-grid .zero {
+  grid-column: span 3;
+}
+
+/* Equal Button */
+
+.key-grid .equals {
+  background: linear-gradient(
+    135deg,
+    #a5f5da,
+    #65d6c1
+  );
+
+  color: #103a35;
+  border-color: #86e4ce;
+  font-size: 24px;
+}
+
+/* Hover Effects */
+
+@media (hover: hover) {
+  button:hover {
+    border-color: #66819b;
+  }
+
+  .science-grid button:hover,
+  .key-grid button:hover {
+    background: #34435e;
+  }
+
+  .key-grid .equals:hover {
+    background: #b3fbe3;
+  }
+}
+
+/* History Panel */
+
+.history-panel {
+  margin-top: 12px;
+  padding: 12px;
+
+  background: #111a2a;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+
+.history-panel[hidden] {
+  display: none;
+}
+
+.history-heading h2 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.history-heading button {
+  padding: 5px 8px;
+}
+
+#history-list {
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.history-entry {
+  display: block;
+  width: 100%;
+  text-align: right;
+  padding: 8px 4px;
+
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+
+  overflow-wrap: anywhere;
+}
+
+.history-entry small {
+  display: block;
+  color: var(--muted);
+}
+
+.empty-history {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Footer */
+
+.footer {
+  text-align: center;
+  color: #8492ad;
+  letter-spacing: .04em;
+  margin: 14px 0 0;
+  font-weight: 500;
+}
+
+.footer span {
+  padding: 0 4px;
+  color: var(--accent);
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 400px) {
+  .app {
+    width: min(100% - 16px, 530px);
+    padding-top: 8px;
+  }
+
+  .calculator {
+    padding: 13px;
+    border-radius: 19px;
+  }
+
+  .science-grid,
+  .key-grid {
+    gap: 6px;
+  }
+
+  .history-toggle {
+    padding: 7px;
+  }
+
+  .brand-icon {
+    width: 35px;
+    height: 35px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
